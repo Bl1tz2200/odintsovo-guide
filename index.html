@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/leaflet.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="assets/leaflet.js"></script>
+  <script defer src="route-data.js"></script>
   <script defer src="guide.js"></script>
 </head>
 <body id="top">
@@ -59,7 +60,7 @@
         <li><span class="year">1957</span><h3>Статус города</h3><p>17 июля рабочий посёлок стал городом. Тогда в его черту вошли несколько соседних населённых пунктов.</p></li>
         <li><span class="year">2019</span><h3>Конечная МЦД‑1</h3><p>Линия «Одинцово — Лобня» связала два пригородных направления через Москву. На станции соседствуют павильон эпохи модерна и современный транспортный узел.</p></li>
       </ol>
-      <p class="section-note"><a href="#sources">Источники по истории города</a></p>
+      <p class="section-note">В музейном издании можно увидеть фрагмент писцовой книги 1627 года, где Одинцово описано как село у пруда. <a href="https://odinmuseum.ru/files/534.pdf#page=2">«Одинцово. Открытая книга»</a></p>
     </section>
 
     <section class="places-band" id="places">
@@ -88,50 +89,62 @@
     <section class="shell section" id="route">
       <div class="section-heading">
         <div><p class="eyebrow">Пешеходный маршрут</p><h2>От вокзала к лесу</h2></div>
-        <p>Десять остановок в трёх частях города. Начните у станции МЦД‑1, пройдите через исторический и современный центр, затем продолжите прогулку в Подушкинском лесу.</p>
+        <p>От станции МЦД‑1 пройдите к бывшему селу у Смоленского тракта, затем к кирпичной конторе и городскому центру. В Подушкинском лесу маршрут заканчивается у памятников, которые старше самого города.</p>
       </div>
+
+      <dl class="route-facts">
+        <div><dt>Остановки</dt><dd>10</dd></div>
+        <div><dt>Весь маршрут</dt><dd>≈ 9,1 км</dd></div>
+        <div><dt>Пешком без посещения объектов</dt><dd>≈ 2 часа</dd></div>
+      </dl>
+      <ol class="route-phases" role="list" aria-label="Части маршрута">
+        <li><a href="#station">01–05 · Село, тракт и железная дорога</a><p>Сопоставьте сельский храм, вокзал и заводскую контору. Они показывают, как дорога и местная глина изменили жизнь поселения.</p></li>
+        <li><a href="#city-hall">06–08 · Центр нового города</a><p>Пройдите от площади к пруду и арене. По этим местам видно, как город обзавёлся пространствами для отдыха и спорта.</p></li>
+        <li><a href="#forest">09–10 · Лес и археология</a><p>Уйдите от застройки к лыжной трассе и курганам. На лесном участке соседствуют современный парк и следы средневековых поселений.</p></li>
+      </ol>
 
       <div class="route-panel" id="route-panel" hidden>
         <div class="map-column">
-          <div id="route-map" role="region" aria-label="Карта десяти остановок"></div>
-          <p class="map-caption">Номера показывают порядок остановок. Для переходов откройте пеший маршрут в картах.</p>
+          <div id="route-map" role="region" aria-label="Карта десяти остановок" aria-describedby="route-map-caption"></div>
+          <p class="map-caption" id="route-map-caption">Зелёная линия показывает путь по улицам и дорожкам. Расстояния и время рассчитаны по данным <a href="https://routing.openstreetmap.de/about.html">OpenStreetMap и OSRM</a>.</p>
         </div>
         <div class="route-picker">
           <div class="picker-heading"><h3>Остановки</h3><button class="text-button" type="button" id="reset-map">Весь маршрут</button></div>
           <p id="route-status" class="visually-hidden" role="status"></p>
           <ol id="stop-buttons" role="list"></ol>
-          <a class="button dark" id="walking-link" href="https://yandex.ru/maps/?text=Одинцово">Построить пеший маршрут</a>
+          <p class="leg-summary" id="leg-summary"></p>
+          <a class="button dark" id="walking-link" href="https://yandex.ru/maps/?text=Одинцово">Яндекс Карты</a>
         </div>
       </div>
 
       <ol class="stop-grid" role="list" aria-label="Описания остановок">
         <li class="stop" id="station" data-lat="55.67218" data-lon="37.27964">
           <img src="assets/station.webp" alt="Фасад и башенка старого вокзала" width="1800" height="917" loading="lazy">
-          <div class="stop-copy"><p class="stop-label">01 / У станции</p><h3>Старый вокзал</h3><p class="address">Вокзальная улица, станция Одинцово</p><p>Павильон рубежа XIX–XX веков построен по проекту Льва Кекушева. Его асимметричный силуэт и башенка хорошо видны рядом с платформами. Станция объясняет, почему город вырос именно здесь.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Старый+вокзал+Одинцово">Найти в Яндекс Картах</a></div>
-        </li>
-        <li class="stop" id="museum" data-lat="55.670641" data-lon="37.276701">
-          <img src="assets/museum.webp" alt="Фасад бывшей конторы кирпичного завода" width="1100" height="631" loading="lazy">
-          <div class="stop-copy"><p class="stop-label">02 / У станции</p><h3>Дом Якунчикова</h3><p class="address">Коммунальный проезд, 1</p><p>В здании бывшей заводской конторы работает Одинцовский историко-краеведческий музей. Обратите внимание на образцы кирпича и экспозицию о дачном Одинцове. Так становится понятно, как промышленность соседствовала с загородной жизнью.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Одинцовский+историко-краеведческий+музей">Найти в Яндекс Картах</a></div>
+          <div class="stop-copy"><p class="stop-label">01 / У станции</p><h3>Старый вокзал</h3><p class="address">Вокзальная улица, станция Одинцово</p><p>Станция на линии Москва — Смоленск открылась в 1870 году. Сохранившийся павильон появился на рубеже XIX–XX веков по проекту Льва Кекушева. Найдите башенку: её силуэт напоминает подмосковную дачу. В краеведческом музее хранится сезонный билет Москва — Голицыно 1911 года.</p><a class="stop-source" href="https://odinmuseum.ru/muzey/oikm/eksponaty">Каталог музейных экспонатов</a><a class="stop-link" href="https://yandex.ru/maps/?text=Старый+вокзал+Одинцово">Найти в Яндекс Картах</a></div>
         </li>
         <li class="stop" id="grebnevo" data-lat="55.682095" data-lon="37.293214">
           <img src="assets/grebnevo.webp" alt="Гребневская церковь с колокольней" width="1100" height="666" loading="lazy">
-          <div class="stop-copy"><p class="stop-label">03 / Можайское шоссе</p><h3>Гребневская церковь</h3><p class="address">Можайское шоссе, 72</p><p>Каменный храм построили в 1801 году рядом со старой деревянной церковью. Строгий фасад и колонны помогают узнать классицизм. Церковь сохранилась с тех времён, когда Одинцово было селом у тракта.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Гребневская+церковь+Одинцово">Найти в Яндекс Картах</a></div>
+          <div class="stop-copy"><p class="stop-label">02 / Можайское шоссе</p><h3>Гребневская церковь</h3><p class="address">Можайское шоссе, 72</p><p>К осени 1801 года при графине Елизавете Зубовой закончили каменный храм. В него перенесли утварь из прежней деревянной церкви. Колонны и строгие пропорции напоминают о классицизме. Это одно из зданий, по которым узнаётся Одинцово до железной дороги.</p><a class="stop-source" href="https://www.odinblag.ru/grebnevskiy">История прихода</a><a class="stop-link" href="https://yandex.ru/maps/?text=Гребневская+церковь+Одинцово">Найти в Яндекс Картах</a></div>
+        </li>
+        <li class="stop" id="museum" data-lat="55.670641" data-lon="37.276701">
+          <img src="assets/museum.webp" alt="Фасад бывшей конторы кирпичного завода" width="1100" height="631" loading="lazy">
+          <div class="stop-copy"><p class="stop-label">03 / У станции</p><h3>Дом Якунчикова</h3><p class="address">Коммунальный проезд, 1</p><p>В бывшей конторе завода, основанного Василием Якунчиковым при станции в 1874 году, теперь работает музей. В его собрании есть кирпич этого предприятия. По материалам музея, одинцовский кирпич использовали при строительстве московского ГУМа. Так местное производство участвовало в застройке столицы.</p><a class="stop-source" href="https://odinmuseum.ru/events/meropriyatiya/peshehodnaya-ekskursiya-arhitekt120725">Музей о кирпиче Якунчикова</a><a class="stop-link" href="https://yandex.ru/maps/?text=Одинцовский+историко-краеведческий+музей">Найти в Яндекс Картах</a></div>
+        </li>
+        <li class="stop" id="arch" data-lat="55.673612" data-lon="37.271789">
+          <img src="assets/arch.webp" alt="Знак «Старая Смоленская дорога» в Одинцове" width="1100" height="591" loading="lazy">
+          <div class="stop-copy"><p class="stop-label">04 / Можайское шоссе</p><h3>Старая Смоленская дорога</h3><p class="address">Можайское шоссе у улицы Маршала Неделина</p><p>Арку поставили в 2002 году в память о дороге между Москвой и Смоленском. Посмотрите на неё с тротуара. За аркой виден Георгиевский собор: в одной перспективе оказались память о старом тракте и сооружение современного города.</p><a class="stop-source" href="https://regions.ru/odintsovo/turizm/neobychnyj-marshrut-zachem-stoit-uvidet-memorialnuju-arku-v-odintsove">История и расположение арки</a><a class="stop-link" href="https://yandex.ru/maps/?text=Арка+Старая+Смоленская+дорога+улица+Маршала+Неделина+Одинцово">Найти в Яндекс Картах</a></div>
         </li>
         <li class="stop" id="cathedral" data-lat="55.674419" data-lon="37.274222">
-          <img src="assets/cathedral.webp" alt="Собор Георгия Победоносца" width="1100" height="681" loading="lazy">
-          <div class="stop-copy"><p class="stop-label">04 / Можайское шоссе</p><h3>Георгиевский собор</h3><p class="address">Можайское шоссе, 57</p><p>Собор построен в начале XXI века. Посмотрите, как меняется облик храмовой архитектуры за два столетия: от камерной Гребневской церкви к крупному собору с несколькими ярусами.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Георгиевский+собор+Одинцово">Найти в Яндекс Картах</a></div>
-        </li>
-        <li class="stop" id="arch" data-lat="55.673243" data-lon="37.273447">
-          <img src="assets/arch.webp" alt="Знак «Старая Смоленская дорога» в Одинцове" width="1100" height="591" loading="lazy">
-          <div class="stop-copy"><p class="stop-label">05 / Можайское шоссе</p><h3>Старая Смоленская дорога</h3><p class="address">Можайское шоссе у улицы Маршала Неделина</p><p>Арка напоминает о тракте, соединявшем Москву со Смоленском. Здесь удобно перейти от истории дороги к современному центру: от шоссе маршрут ведёт по улице Маршала Неделина к Центральной площади.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Арка+Старая+Смоленская+дорога+улица+Маршала+Неделина+Одинцово">Найти в Яндекс Картах</a></div>
+          <img src="assets/cathedral.webp" alt="Собор Георгия Победоносца за аркой" width="1100" height="681" loading="lazy">
+          <div class="stop-copy"><p class="stop-label">05 / Можайское шоссе</p><h3>Георгиевский собор</h3><p class="address">Можайское шоссе, 57</p><p>Собор освятили 9 сентября 2007 года, в день празднования 50-летия города. Сравните его трёхэтажный объём с Гребневской церковью. Пара храмов показывает, как за два столетия изменились масштаб города и облик его общественных зданий.</p><a class="stop-source" href="https://visitodintsovo.ru/putevoditel/spisok-dostoprimechatelnostey/1088/">Собор на туристическом портале</a><a class="stop-link" href="https://yandex.ru/maps/?text=Георгиевский+собор+Одинцово">Найти в Яндекс Картах</a></div>
         </li>
         <li class="stop" id="city-hall" data-lat="55.679551" data-lon="37.263238">
           <img src="assets/city-hall.webp" alt="Здание городской администрации на Центральной площади" width="1100" height="825" loading="lazy">
           <div class="stop-copy"><p class="stop-label">06 / Центральная площадь</p><h3>Центральная площадь</h3><p class="address">Улица Маршала Жукова, 28</p><p>У здания администрации сходятся городские улицы, рядом парк и спортивные площадки. Здесь хорошо заметно, как поменялся масштаб Одинцова после превращения рабочего посёлка в административный центр.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Центральная+площадь+Одинцово">Найти в Яндекс Картах</a></div>
         </li>
-        <li class="stop" id="pond" data-lat="55.678141" data-lon="37.264638">
+        <li class="stop" id="pond" data-lat="55.677907" data-lon="37.263640">
           <img src="assets/pond.webp" alt="Городской парк Одинцова" width="1100" height="589" loading="lazy">
-          <div class="stop-copy"><p class="stop-label">07 / Центральная площадь</p><h3>Центральный парк</h3><p class="address">Улица Маршала Жукова, у пруда «Баранка»</p><p>Горожане прозвали пруд «Баранкой» за его круглую форму. На островке установлены фигуры оленей. Такой же зверь изображён на гербе города. Обойдите пруд по дорожке, прежде чем идти к спортивному комплексу.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Пруд+Баранка+Одинцово">Найти в Яндекс Картах</a></div>
+          <div class="stop-copy"><p class="stop-label">07 / Центральная площадь</p><h3>Центральный парк</h3><p class="address">Улица Маршала Жукова, у пруда «Баранка»</p><p>Горожане прозвали пруд «Баранкой» за его кольцевую форму. На островке установлены фигуры оленей. Серебряный олень есть и на городском гербе. С дорожки вокруг пруда видны площадь и спортивный комплекс, поэтому здесь особенно хорошо читается устройство центра.</p><a class="stop-source" href="https://visitodintsovo.ru/putevoditel/spisok-dostoprimechatelnostey/parki/1067/">Городской парк на туристическом портале</a><a class="stop-link" href="https://yandex.ru/maps/?text=Пруд+Баранка+Одинцово">Найти в Яндекс Картах</a></div>
         </li>
         <li class="stop" id="arena" data-lat="55.677896" data-lon="37.260153">
           <img src="assets/arena.webp" alt="Одинцовский волейбольный центр" width="1100" height="825" loading="lazy">
@@ -139,11 +152,11 @@
         </li>
         <li class="stop" id="forest" data-lat="55.690921" data-lon="37.249916">
           <img src="assets/forest.webp" alt="Лыжероллерная трасса в Подушкинском лесу" width="1100" height="825" loading="lazy">
-          <div class="stop-copy"><p class="stop-label">09 / Подушкинский лес</p><h3>Парк Лазутиной</h3><p class="address">Красногорское шоссе, 3-й км</p><p>Парк назван в честь лыжницы и почётной жительницы Одинцова Ларисы Лазутиной. По лесу проложены прогулочные дорожки и лыжероллерная трасса. Для продолжения маршрута воспользуйтесь указателями парка.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Парк+Ларисы+Лазутиной+Одинцово">Найти в Яндекс Картах</a></div>
+          <div class="stop-copy"><p class="stop-label">09 / Подушкинский лес</p><h3>Парк Лазутиной</h3><p class="address">Красногорское шоссе, 3-й км</p><p>Парк назван в честь лыжницы и почётной жительницы Одинцова Ларисы Лазутиной. Трасса с подъёмами и спусками использует естественный рельеф. Зимой по ней ходят на лыжах, а в тёплое время тренируются на лыжероллерах. К курганам можно продолжить путь по лесным дорожкам.</p><a class="stop-source" href="https://park-1.ru/">Сайт парка</a><a class="stop-link" href="https://yandex.ru/maps/?text=Парк+Ларисы+Лазутиной+Одинцово">Найти в Яндекс Картах</a></div>
         </li>
         <li class="stop" id="mounds" data-lat="55.697376" data-lon="37.254466">
           <img src="assets/mounds.webp" alt="Одинцовские курганы среди деревьев" width="1100" height="733" loading="lazy">
-          <div class="stop-copy"><p class="stop-label">10 / Подушкинский лес</p><h3>Одинцовские курганы</h3><p class="address">Лесные дорожки парка Лазутиной</p><p>В лесу сохранились древние погребальные насыпи. По материалам раскопок археологи изучают, как были устроены местные поселения и быт их жителей. Осматривайте памятник с дорожки.</p><a class="stop-link" href="https://yandex.ru/maps/?text=Одинцовские+курганы+парк+Лазутиной">Найти в Яндекс Картах</a></div>
+          <div class="stop-copy"><p class="stop-label">10 / Подушкинский лес</p><h3>Одинцовские курганы</h3><p class="address">Лесные дорожки парка Лазутиной</p><p>В парке сохранились средневековые погребальные насыпи. Археологический комплекс в бассейне Самынки выявила экспедиция Александра Векслера в 1958 году. В музее можно увидеть височные кольца, найденные в славянских курганах округа, и связать лесной памятник с предметами быта. Осматривайте насыпи с дорожки.</p><a class="stop-source" href="https://odinmuseum.ru/muzey/ekspozicii/arheologiya-odincovskogo-kraya">Музейная экспозиция по археологии</a><a class="stop-link" href="https://yandex.ru/maps/?text=Одинцовские+курганы+парк+Лазутиной">Найти в Яндекс Картах</a></div>
         </li>
       </ol>
     </section>
@@ -153,9 +166,9 @@
         <div class="section-heading"><div><p class="eyebrow">Город и люди</p><h2>Одинцово сегодня</h2></div><p>Город к западу от Москвы и административный центр одноимённого городского округа. Его характер по-прежнему определяют лес, дорога и связь со столицей.</p></div>
         <div class="facts-grid">
           <article><h3>География и природа</h3><p>Можайское шоссе и железная дорога пересекают город. К северу от жилой застройки начинается Подушкинский лес с долинами малых рек. Местная глина когда-то обеспечивала сырьём кирпичные заводы.</p></article>
-          <article><h3>Население и экономика</h3><p>По переписи, проведённой в 2021 году, в самом городе жили 180 530 человек. Железная дорога связала его с рынком труда Москвы. В городе работают предприятия, торговые и сервисные организации.</p></article>
+          <article><h3>Население и экономика</h3><p>По переписи, проведённой в 2021 году, в самом городе жили 180 530 человек. Когда-то железная дорога помогла вывозить кирпич в Москву. Сегодня МЦД‑1 связывает Одинцово со столицей, а строительство и инженерные работы представлены, например, предприятиями группы «Трансинжстрой».</p><a href="https://aoseutis.ru/">Предприятие в Одинцове</a></article>
           <article><h3>Культура и храмы</h3><p>Краеведческий музей сохраняет историю города и промыслов округа. Православное наследие представлено Гребневской церковью, а Георгиевский собор продолжает храмовую традицию в современной застройке.</p></article>
-          <article><h3>Люди города</h3><p>Предприниматель Василий Якунчиков связан с кирпичным производством. Лыжница Лариса Лазутина, многократная чемпионка мира и почётная жительница города, дала имя городскому спортивному парку.</p></article>
+          <article><h3>Люди города</h3><p>Здесь родился Иван Дубасов, будущий главный художник Гознака. Одинцовский музей хранит его рисунки и фотографии. В городе также жила лыжница Лариса Лазутина, многократная чемпионка мира. Её имя носит спортивный парк.</p><a href="https://odinmuseum.ru/muzey/ekspozicii/sekretnyy-hudozhnik-sovetskogo-">Музейная экспозиция об Иване Дубасове</a></article>
         </div>
       </div>
     </section>
@@ -165,13 +178,14 @@
       <ul class="source-list" role="list">
         <li><a href="https://visitodintsovo.ru/putevoditel/goroda-i-naselennye-punkty-odintsovskogo-gorodskogo-okruga/odintsovo/">Туристический портал Одинцовского округа</a><span>География, наследие, достопримечательности и люди</span></li>
         <li><a href="https://kdmks.ru/calendar/so-dnya-preobrazovaniya-rabochego">Комитет по культуре Одинцовского округа</a><span>История города и присвоение городского статуса</span></li>
+        <li><a href="https://odinweek.ru/wp-content/uploads/2004/on59.pdf#page=4">«Одинцовская неделя», выпуск № 59 за 2004 год</a><span>Краеведческая публикация об упоминании Одинцова в грамоте 1470 года</span></li>
         <li><a href="https://odinmuseum.ru/">Одинцовский историко-краеведческий музей</a><span>Экспозиции, экскурсии, билеты и часы работы</span></li>
         <li><a href="https://www.odinblag.ru/grebnevskiy">Одинцовское благочиние</a><span>История Гребневского храма</span></li>
         <li><a href="https://rosstat.gov.ru/vpn/2020/Tom1_Chislennost_i_razmeshchenie_naseleniya">Росстат · Всероссийская перепись населения</a><span>Том 1, данные по населённым пунктам</span></li>
         <li><a href="https://ar2021.rzd.ru/ru/performance-overview/analysis-operating-results/passenger-transportation/commuter-service">РЖД · Пригородное сообщение</a><span>История запуска первых двух диаметров</span></li>
         <li><a href="https://park-1.ru/">Одинцовский парк культуры, спорта и отдыха</a><span>Афиша, информация о трассе и правила посещения</span></li>
         <li><a href="https://transport.mos.ru/">Московский транспорт</a><span>Информация о МЦД и пересадках</span></li>
-        <li><a href="https://www.openstreetmap.org/#map=14/55.684/37.267">OpenStreetMap</a><span>Данные для карты путеводителя</span></li>
+        <li><a href="https://www.openstreetmap.org/#map=14/55.684/37.267">OpenStreetMap</a><span>Данные для карты путеводителя. <a href="https://www.openstreetmap.org/note/new#map=15/55.684/37.267">Сообщить об ошибке на карте</a></span></li>
       </ul>
       <details class="photo-sources" id="photos">
         <summary>Авторы и лицензии фотографий</summary>

@@ -20,6 +20,9 @@ if (leaflet) {
   const list = document.querySelector('#stop-buttons');
   const status = document.querySelector('#route-status');
   const walkingLink = document.querySelector('#walking-link');
+  const legSummary = document.querySelector('#leg-summary');
+  const walkingLegs = typeof odintsovoWalkingLegs === 'undefined' ? [] : odintsovoWalkingLegs;
+  const distanceFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
   panel.hidden = false;
 
   const mapExtent = [[55.666, 37.241], [55.705, 37.300]];
@@ -39,7 +42,15 @@ if (leaflet) {
     alt: 'Картографическая подложка Одинцова',
   }).addTo(map);
 
+  const routeStyle = { color: '#14624e', weight: 4, opacity: 0.88, interactive: false };
   const bounds = leaflet.latLngBounds(stops.map(({ position }) => position));
+  const legsByStop = new Map();
+  for (const leg of walkingLegs) {
+    leaflet.polyline(leg.points, { color: '#fffef5', weight: 8, interactive: false }).addTo(map);
+    const line = leaflet.polyline(leg.points, routeStyle).addTo(map);
+    legsByStop.set(leg.from, { ...leg, line });
+    bounds.extend(line.getBounds());
+  }
   map.fitBounds(bounds, { padding: [35, 38], animate: false });
   const buttons = new Map();
   const markers = new Map();
@@ -50,9 +61,14 @@ if (leaflet) {
     if (!next) {
       walkingLink.href = `https://yandex.ru/maps/?text=${encodeURIComponent(`${stop.name}, Одинцово`)}`;
       walkingLink.textContent = 'Открыть конечную точку';
+      legSummary.textContent = 'Конец маршрута';
       return;
     }
 
+    const leg = legsByStop.get(stop.id);
+    const distance = leg?.to === next.id ? leg.meters : null;
+    const distanceText = distance >= 1000 ? `${distanceFormat.format(distance / 1000)} км` : `${distance} м`;
+    legSummary.textContent = distance ? `До остановки ${next.number} · ${distanceText}` : `Следующая остановка · ${next.name}`;
     const route = new URL('https://yandex.ru/maps/');
     route.searchParams.set('rtext', `${stop.position.join(',')}~${next.position.join(',')}`);
     route.searchParams.set('rtt', 'pd');
@@ -64,12 +80,14 @@ if (leaflet) {
     if (selectedStop) {
       buttons.get(selectedStop.id).removeAttribute('aria-current');
       markers.get(selectedStop.id).getElement()?.classList.remove('active');
+      legsByStop.get(selectedStop.id)?.line.setStyle(routeStyle);
     }
 
     selectedStop = stop;
     if (stop) {
       buttons.get(stop.id).setAttribute('aria-current', 'location');
       markers.get(stop.id).getElement()?.classList.add('active');
+      legsByStop.get(stop.id)?.line.setStyle({ color: '#80551c', weight: 6, opacity: 1 }).bringToFront();
       status.textContent = `Остановка ${stop.number}. ${stop.name}`;
     } else {
       status.textContent = 'На карте показаны все остановки.';
