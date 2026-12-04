@@ -20,7 +20,6 @@ if (leaflet) {
   const list = document.querySelector('#stop-buttons');
   const status = document.querySelector('#route-status');
   const walkingLink = document.querySelector('#walking-link');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   panel.hidden = false;
 
   const mapExtent = [[55.666, 37.241], [55.705, 37.300]];
@@ -28,6 +27,7 @@ if (leaflet) {
     scrollWheelZoom: false,
     zoomSnap: 0.25,
     zoomControl: false,
+    zoomAnimation: false,
     minZoom: 12,
     maxZoom: 18,
     maxBounds: leaflet.latLngBounds(mapExtent).pad(0.35),
@@ -122,7 +122,7 @@ if (leaflet) {
     marker.on('popupopen', () => setActiveStop(stop));
 
     button.addEventListener('click', () => {
-      map.setView(stop.position, Math.max(map.getZoom(), 16.5), { animate: !reduceMotion.matches });
+      map.setView(stop.position, Math.max(map.getZoom(), 16.5), { animate: false });
       marker.openPopup();
     });
   }
