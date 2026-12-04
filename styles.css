@@ -7,8 +7,8 @@
   --pine: #173a32;
   --lime: #e0efae;
   --line: #d6ddd4;
-  --serif: Georgia, 'Times New Roman', serif;
-  --sans: 'Segoe UI', Arial, sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: Manrope, 'Segoe UI', Arial, sans-serif;
   --shell: 76rem;
 }
 
@@ -21,13 +21,13 @@ a { color: inherit; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .14em; }
 :focus-visible { outline: .18rem solid #216951; outline-offset: .24rem; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
-h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.02; letter-spacing: -.045em; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.02; letter-spacing: -.038em; }
 h2 { font-size: clamp(2.65rem, 1.75rem + 3vw, 5rem); }
 h3 { line-height: 1.25; }
 section[id], li[id], details[id] { scroll-margin-block-start: 1.25rem; }
 .shell { inline-size: min(var(--shell), calc(100% - 3.5rem)); margin-inline: auto; }
 .section { padding-block: clamp(3.75rem, 2.5rem + 5vw, 7rem); }
-.eyebrow { font-size: .79rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+.eyebrow { font-size: .88rem; font-weight: 750; letter-spacing: .025em; }
 .visually-hidden, .skip-link:not(:focus) {
   position: absolute;
   inline-size: 1px;
@@ -58,9 +58,12 @@ section[id], li[id], details[id] { scroll-margin-block-start: 1.25rem; }
 .hero h1:focus-visible { outline-color: var(--lime); }
 .hero-subtitle { margin-block-start: .6rem; font: clamp(1.5rem, 1rem + 2.1vw, 2.85rem)/1.15 var(--serif); color: #f5f4e5; }
 .hero-description { margin-block: 1rem 1.65rem; max-inline-size: 28rem; font-size: clamp(1rem, .9rem + .35vw, 1.2rem); color: #f3f5ef; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
 .button { display: inline-flex; align-items: center; justify-content: center; padding: .74rem 1.3rem; min-block-size: 2.9rem; border-radius: .4rem; font-size: .94rem; font-weight: 740; text-align: center; text-decoration: none; }
 .primary { background: var(--lime); color: var(--pine); }
 .primary:hover { background: #edf6d1; }
+.hero-walk { border: 1px solid #dfeae1; background: rgb(17 48 41 / .7); color: #fff; }
+.hero-walk:hover { background: #2a5347; }
 .dark { background: var(--pine); color: var(--white); }
 .dark:hover { background: #245247; }
 .photo-credit { position: absolute; inset: auto 1rem .75rem auto; padding: .15rem .5rem; border-radius: .2rem; background: #102a24; color: var(--white); font-size: .8rem; }
@@ -101,7 +104,8 @@ section[id], li[id], details[id] { scroll-margin-block-start: 1.25rem; }
 .route-phases p { margin-block-start: .3rem; font-size: .94rem; color: var(--muted); }
 .route-panel { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr); gap: 1rem; margin-block-end: 2rem; background: #e8eee6; border: 1px solid var(--line); border-radius: 1rem; padding: .8rem; }
 .map-column { display: grid; grid-template-rows: minmax(19rem, 1fr) auto; gap: .5rem; min-inline-size: 0; }
-#route-map { min-block-size: 25rem; background: #f1f0e8; border-radius: .55rem; isolation: isolate; }
+#route-map { min-block-size: clamp(27rem, 40vw, 35rem); background: #eceee1; border-radius: .55rem; isolation: isolate; }
+.map-fallback { background: #f1f0e8; }
 .map-caption { padding: 0 .25rem .25rem; font-size: .84rem; line-height: 1.4; color: var(--muted); }
 .route-picker { padding: .6rem .45rem .45rem; min-inline-size: 0; }
 .leg-summary { margin-block: .35rem .55rem; font-size: .88rem; font-weight: 650; color: var(--muted); }
@@ -168,6 +172,7 @@ section[id], li[id], details[id] { scroll-margin-block-start: 1.25rem; }
   .hero-frame { border-radius: .85rem; min-block-size: 30rem; }
   .hero-frame::before { background: linear-gradient(0deg, rgb(9 29 25 / .93), rgb(9 29 25 / .57) 62%, rgb(9 29 25 / .18)); }
   .hero-photo { object-position: 63% center; }
+  .hero-actions .button { padding-inline: .8rem; }
   .city-stats div { padding-inline: .5rem; }
   .city-stats dt { font-size: .79rem; }
   .city-stats dd { font-size: clamp(1.30rem, 5vw, 1.65rem); }
@@ -178,5 +183,8 @@ section[id], li[id], details[id] { scroll-margin-block-start: 1.25rem; }
   #route-map { min-block-size: 19rem; }
   .route-panel { padding: .55rem; }
   .stop-button { min-block-size: 2.75rem; padding-inline: .2rem; }
+}
+@media (max-width: 23rem) {
+  .hero-actions .button { padding-inline: .58rem; font-size: .84rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

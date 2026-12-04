@@ -6,6 +6,7 @@
   <meta name="description" content="Интерактивный путеводитель по Одинцово. История города, фотографии и карта прогулки от железнодорожной станции до Подушкинского леса.">
   <meta name="theme-color" content="#1a3835">
   <title>Одинцово — от тракта до города</title>
+  <link rel="stylesheet" href="type.css">
   <link rel="stylesheet" href="assets/leaflet.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="assets/leaflet.js"></script>
@@ -37,7 +38,10 @@
           <h1 id="content" tabindex="-1">Одинцово</h1>
           <p class="hero-subtitle">От тракта до города</p>
           <p class="hero-description">История подмосковного города и прогулка от старого вокзала к лесным тропам.</p>
-          <a class="button primary" href="#route">Открыть маршрут</a>
+          <div class="hero-actions">
+            <a class="button primary" href="#route">Открыть маршрут</a>
+            <a class="button hero-walk" href="walk.html">Пройтись</a>
+          </div>
         </div>
         <a class="photo-credit" href="#photos">Об обложке</a>
       </div>

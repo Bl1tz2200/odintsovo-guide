@@ -17,6 +17,7 @@ if (leaflet) {
   }));
 
   const panel = document.querySelector('#route-panel');
+  const mapElement = document.querySelector('#route-map');
   const list = document.querySelector('#stop-buttons');
   const status = document.querySelector('#route-status');
   const walkingLink = document.querySelector('#walking-link');
@@ -25,22 +26,35 @@ if (leaflet) {
   const distanceFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
   panel.hidden = false;
 
-  const mapExtent = [[55.666, 37.241], [55.705, 37.300]];
-  const map = leaflet.map('route-map', {
+  const mapExtent = leaflet.latLngBounds([[55.65, 37.199], [55.722, 37.355]]);
+  const map = leaflet.map(mapElement, {
     scrollWheelZoom: false,
     zoomSnap: 0.25,
     zoomControl: false,
     zoomAnimation: false,
     minZoom: 12,
     maxZoom: 18,
-    maxBounds: leaflet.latLngBounds(mapExtent).pad(0.35),
+    maxBounds: mapExtent,
+    maxBoundsViscosity: 1,
   });
   map.attributionControl.setPrefix(false);
   leaflet.control.zoom({ zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map);
+  leaflet.control.scale({ imperial: false }).addTo(map);
   leaflet.imageOverlay('assets/map-base.webp', mapExtent, {
+    pane: 'tilePane',
+    className: 'map-fallback',
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     alt: 'Картографическая подложка Одинцова',
   }).addTo(map);
+
+  function fitBasemapToViewport() {
+    const viewport = map.getSize();
+    const raster = map.project(mapExtent.getSouthEast(), 0).subtract(map.project(mapExtent.getNorthWest(), 0));
+    const scale = Math.max(viewport.x / raster.x, viewport.y / raster.y);
+    const zoom = map.getScaleZoom(scale, 0);
+    const zoomStep = map.options.zoomSnap;
+    map.setMinZoom(Math.max(12, Math.ceil(zoom / zoomStep) * zoomStep));
+  }
 
   const routeStyle = { color: '#14624e', weight: 4, opacity: 0.88, interactive: false };
   const bounds = leaflet.latLngBounds(stops.map(({ position }) => position));
@@ -51,9 +65,20 @@ if (leaflet) {
     legsByStop.set(leg.from, { ...leg, line });
     bounds.extend(line.getBounds());
   }
+  fitBasemapToViewport();
   map.fitBounds(bounds, { padding: [35, 38], animate: false });
   const buttons = new Map();
   const markers = new Map();
+  const markerLeaders = new Map();
+  const overviewOffsets = {
+    station: [16, 3],
+    museum: [0, 13],
+    arch: [-15, 2],
+    cathedral: [-2, -14],
+    'city-hall': [3, -14],
+    pond: [15, 8],
+    arena: [-13, 7],
+  };
   let selectedStop = null;
 
   function setWalkingLink(stop) {
@@ -102,6 +127,26 @@ if (leaflet) {
     setActiveStop(null);
   }
 
+  function spaceOverviewMarkers() {
+    const narrowOverview = map.getSize().x < 490 && map.getZoom() < 15.5;
+    for (const stop of stops) {
+      const offset = overviewOffsets[stop.id];
+      if (!offset) continue;
+
+      const marker = markers.get(stop.id);
+      const leader = markerLeaders.get(stop.id);
+      if (narrowOverview) {
+        const anchor = map.latLngToLayerPoint(stop.position);
+        const label = map.layerPointToLatLng(anchor.add(leaflet.point(offset)));
+        marker.setLatLng(label);
+        leader.setLatLngs([stop.position, label]);
+      } else {
+        marker.setLatLng(stop.position);
+        leader.setLatLngs([]);
+      }
+    }
+  }
+
   for (const stop of stops) {
     const item = document.createElement('li');
     const button = document.createElement('button');
@@ -136,6 +181,10 @@ if (leaflet) {
       title: `${stop.number}. ${stop.name}`,
     }).addTo(map).bindPopup(popup);
     markers.set(stop.id, marker);
+    if (overviewOffsets[stop.id]) {
+      const leader = leaflet.polyline([], { color: '#315345', weight: 1.5, interactive: false }).addTo(map);
+      markerLeaders.set(stop.id, leader);
+    }
     marker.getElement().setAttribute('aria-label', `${stop.number}. ${stop.name}`);
     marker.on('popupopen', () => setActiveStop(stop));
 
@@ -147,4 +196,11 @@ if (leaflet) {
 
   document.querySelector('#reset-map').addEventListener('click', showAllStops);
   showAllStops();
+  spaceOverviewMarkers();
+  map.on('zoomend', spaceOverviewMarkers);
+  map.on('resize', () => {
+    fitBasemapToViewport();
+    if (!selectedStop) showAllStops();
+    spaceOverviewMarkers();
+  });
 }

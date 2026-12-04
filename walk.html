@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Прогулка по Одинцову в фотографиях. От исторического вокзала через старый тракт и центр города к Подушкинскому лесу.">
+  <meta name="theme-color" content="#162e32">
+  <title>От вокзала к лесу — прогулка по Одинцову</title>
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="walk.css">
+  <script defer src="walk.js"></script>
+</head>
+<body class="walk-page" id="walk-top">
+  <a class="skip-link" href="#walk-title">К прогулке</a>
+  <header class="walk-header">
+    <div class="walk-shell walk-header-inner">
+      <a class="walk-brand" href="index.html"><span aria-hidden="true">О</span>Одинцово</a>
+      <nav class="walk-nav" aria-label="Путеводитель и карта">
+        <a href="index.html">Путеводитель</a>
+        <a href="index.html#route">Карта маршрута</a>
+      </nav>
+    </div>
+    <div class="walk-progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="walk-opening" id="walk-station">
+      <img class="walk-opening-photo" src="assets/station.webp" alt="Старинный павильон станции Одинцово на привокзальной площади" width="1800" height="917" fetchpriority="high">
+      <div class="walk-shell walk-opening-content">
+        <p class="walk-stop">Первая остановка — старый вокзал</p>
+        <h1 id="walk-title" tabindex="-1">От вокзала<br>к лесу</h1>
+        <p>Прогулка по Одинцову начинается у вокзала Льва Кекушева. Узнаете башенку? Когда-то этот павильон встречал дачников.</p>
+        <a class="walk-button" href="#walk-church">Начать прогулку</a>
+      </div>
+    </section>
+
+    <nav class="walk-index" aria-label="Главы прогулки">
+      <ol class="walk-shell walk-index-list" role="list">
+        <li><a href="#walk-station"><span aria-hidden="true">1</span>Вокзал</a></li>
+        <li><a href="#walk-church"><span aria-hidden="true">2</span>Церковь</a></li>
+        <li><a href="#walk-museum"><span aria-hidden="true">3</span>Музей</a></li>
+        <li><a href="#walk-road"><span aria-hidden="true">4–5</span>Тракт</a></li>
+        <li><a href="#walk-center"><span aria-hidden="true">6–8</span>Центр</a></li>
+        <li><a href="#walk-forest"><span aria-hidden="true">9–10</span>Лес</a></li>
+      </ol>
+    </nav>
+
+    <div class="walk-story">
+      <section class="walk-scene walk-scene--split" id="walk-church">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановка 2</p>
+            <h2>Село у тракта</h2>
+            <p>У Можайского шоссе стоит Гребневская церковь. Каменный храм закончили в 1801 году, задолго до появления станции. В нём сохранился облик старого села.</p>
+            <a class="walk-details" href="index.html#grebnevo">Гребневская церковь</a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/grebnevo.webp" alt="Гребневская церковь с колоннами и колокольней" width="1100" height="666" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <section class="walk-scene walk-scene--museum" id="walk-museum">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановка 3</p>
+            <h2>Из одинцовской глины</h2>
+            <p>Красное здание с белыми наличниками когда-то было конторой кирпичного завода. В музее можно увидеть кирпич Якунчикова. Такой кирпич использовали при строительстве московского ГУМа.</p>
+            <a class="walk-details" href="index.html#museum">Дом Якунчикова</a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/museum.webp" alt="Дом Якунчикова из красного кирпича" width="1100" height="631" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <section class="walk-scene walk-scene--wide" id="walk-road">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановки 4 и 5</p>
+            <h2>По старой дороге</h2>
+            <p>Арка напоминает о пути из Москвы на запад. За ней виден Георгиевский собор, открытый к 50-летию Одинцова. Оба ориентира можно увидеть с одной стороны шоссе.</p>
+            <a class="walk-details" href="index.html#arch">Арка и Георгиевский собор</a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/cathedral.webp" alt="Георгиевский собор за аркой Старой Смоленской дороги" width="1100" height="681" loading="lazy" decoding="async">
+          </figure>
+          <figure class="walk-inset">
+            <img src="assets/arch.webp" alt="Арка на Можайском шоссе" width="1100" height="591" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <section class="walk-scene walk-scene--center" id="walk-center">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановки 6–8</p>
+            <h2>В центре города</h2>
+            <p>От площади дорожка ведёт к круглому пруду «Баранка». На островке стоят олени, такие же, как на гербе города. Чуть дальше за парком находится волейбольный центр.</p>
+            <a class="walk-details" href="index.html#city-hall">Центральная площадь и парк</a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/pond.webp" alt="Городской парк Одинцова с фигурками животных" width="1100" height="589" loading="lazy" decoding="async">
+          </figure>
+          <div class="walk-inset walk-inset--pair">
+            <img src="assets/city-hall.webp" alt="Здание городской администрации зимой" width="1100" height="825" loading="lazy" decoding="async">
+            <img src="assets/arena.webp" alt="Волейбольный центр на улице Маршала Жукова" width="1100" height="825" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </section>
+
+      <section class="walk-scene walk-scene--forest" id="walk-forest">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановки 9 и 10</p>
+            <h2>Лес хранит следы</h2>
+            <p>Трасса парка Лазутиной уходит в Подушкинский лес. Среди деревьев видны средневековые курганы. Здесь маршрут заканчивается у памятников, которые старше самого города.</p>
+            <a class="walk-details" href="index.html#mounds">Одинцовские курганы</a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/forest.webp" alt="Дорожка, уходящая между деревьями Подушкинского леса" width="1100" height="825" loading="lazy" decoding="async">
+          </figure>
+          <figure class="walk-inset">
+            <img src="assets/mounds.webp" alt="Средневековый курган среди деревьев" width="1100" height="733" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="walk-end">
+      <div class="walk-shell walk-end-inner">
+        <div><h2>Теперь по городу</h2><p>На карте отмечены все десять остановок и переходы между ними. Пешком весь путь занимает около двух часов.</p></div>
+        <a class="walk-button walk-button--dark" href="index.html#route">Открыть маршрут</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="walk-footer">
+    <div class="walk-shell walk-footer-inner">
+      <a href="index.html#photos">Авторы фотографий</a>
+      <a href="#walk-top">К началу прогулки</a>
+    </div>
+  </footer>
+</body>
+</html>
