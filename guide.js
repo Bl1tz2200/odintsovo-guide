@@ -128,15 +128,17 @@ if (leaflet) {
   }
 
   function spaceOverviewMarkers() {
-    const narrowOverview = map.getSize().x < 490 && map.getZoom() < 15.5;
+    const anchors = new Map(stops.map(stop => [stop.id, map.latLngToLayerPoint(stop.position)]));
+    const points = [...anchors.values()];
+    const crowded = points.some((point, index) => points.slice(index + 1).some(other => point.distanceTo(other) < 27));
     for (const stop of stops) {
       const offset = overviewOffsets[stop.id];
       if (!offset) continue;
 
       const marker = markers.get(stop.id);
       const leader = markerLeaders.get(stop.id);
-      if (narrowOverview) {
-        const anchor = map.latLngToLayerPoint(stop.position);
+      if (crowded) {
+        const anchor = anchors.get(stop.id);
         const label = map.layerPointToLatLng(anchor.add(leaflet.point(offset)));
         marker.setLatLng(label);
         leader.setLatLngs([stop.position, label]);
