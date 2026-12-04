@@ -103,7 +103,9 @@ function drawWalkingRoute(canvas, context, legs, figure) {
     context.fillStyle = '#23433a';
     context.font = '700 24px Manrope, sans-serif';
     context.textBaseline = 'middle';
-    context.fillText('Вокзал', start.x + 17, start.y + 22);
+    context.textAlign = 'right';
+    context.fillText('Гребневская церковь', start.x + 16, start.y - 22);
+    context.textAlign = 'left';
     context.fillText('Курганы', finish.x + 17, finish.y - 17);
   }
 

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Прогулка по Одинцову в фотографиях. От исторического вокзала через старый тракт и центр города к Подушкинскому лесу.">
+  <meta name="description" content="Десять остановок по Одинцову в фотографиях. От Гребневской церкви через вокзал и городской центр к средневековым курганам.">
   <meta name="theme-color" content="#eff2ec">
-  <title>От вокзала к лесу — прогулка по Одинцову</title>
+  <title>От храма к курганам — прогулка по Одинцову</title>
   <link rel="stylesheet" href="type.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="walk.css">
@@ -26,124 +26,211 @@
   </header>
 
   <main>
-    <section class="walk-shell walk-opening" id="walk-station">
+    <section class="walk-shell walk-opening" id="walk-church" data-stop="grebnevo" aria-labelledby="walk-title">
       <div class="walk-opening-content">
-        <p class="walk-stop">Пешком по Одинцову</p>
-        <h1 id="walk-title" tabindex="-1">От вокзала<br>к лесу</h1>
-        <p>Начинаем у павильона Льва Кекушева. Его башенка напоминает о времени, когда поезда привозили сюда дачников.</p>
-        <a class="walk-button" href="#walk-church">Начать прогулку</a>
+        <div class="walk-opening-hero">
+          <p class="walk-stop">Пешком по Одинцову · 7,4 км</p>
+          <h1 id="walk-title" tabindex="-1">От храма<br>к курганам</h1>
+        </div>
+        <div class="walk-first-stop">
+          <p class="walk-stop">Остановка 1 из 10</p>
+          <h2>Гребневская церковь</h2>
+          <p class="walk-place">Можайское шоссе, 72</p>
+          <p>Каменный храм достроили в 1801 году при графине Елизавете Зубовой. Обратите внимание на колонны у входа и строгие пропорции здания. Эта церковь напоминает о селе, которое стояло здесь ещё до железной дороги.</p>
+          <a class="walk-details" href="index.html#grebnevo" aria-label="В путеводителе — Гребневская церковь">В путеводителе</a>
+          <a class="walk-next" href="#walk-station"><span>Дальше — Старый вокзал</span><small>1,6 км · около 22 мин</small></a>
+        </div>
       </div>
       <figure class="walk-opening-visual">
         <div class="walk-opening-image">
-          <img class="walk-opening-photo" src="assets/station.webp" alt="Старинный павильон станции Одинцово на привокзальной площади" width="1800" height="917" fetchpriority="high">
+          <img class="walk-opening-photo" src="assets/grebnevo.webp" alt="Гребневская церковь с колоннами и колокольней" width="1100" height="666" fetchpriority="high">
         </div>
-        <figcaption class="figure-caption">Первая остановка. Старый вокзал</figcaption>
+        <figcaption class="figure-caption">Гребневская церковь на Можайском шоссе</figcaption>
       </figure>
     </section>
 
-    <nav class="walk-index" aria-label="Главы прогулки">
+    <nav class="walk-index" aria-label="Остановки фотопрогулки">
       <ol class="walk-shell walk-index-list" role="list">
-        <li><a href="#walk-station"><span aria-hidden="true">1</span>Вокзал</a></li>
-        <li><a href="#walk-church"><span aria-hidden="true">2</span>Церковь</a></li>
-        <li><a href="#walk-museum"><span aria-hidden="true">3</span>Музей</a></li>
-        <li><a href="#walk-road"><span aria-hidden="true">4–5</span>Тракт</a></li>
-        <li><a href="#walk-center"><span aria-hidden="true">6–8</span>Центр</a></li>
-        <li><a href="#walk-forest"><span aria-hidden="true">9–10</span>Лес</a></li>
+        <li><a href="#walk-church"><span aria-hidden="true">01</span>Гребневская церковь</a></li>
+        <li><a href="#walk-station"><span aria-hidden="true">02</span>Вокзал</a></li>
+        <li><a href="#walk-museum"><span aria-hidden="true">03</span>Музей</a></li>
+        <li><a href="#walk-cathedral"><span aria-hidden="true">04</span>Собор</a></li>
+        <li><a href="#walk-arch"><span aria-hidden="true">05</span>Арка</a></li>
+        <li><a href="#walk-pond"><span aria-hidden="true">06</span>Парк и пруд</a></li>
+        <li><a href="#walk-city-hall"><span aria-hidden="true">07</span>Площадь</a></li>
+        <li><a href="#walk-arena"><span aria-hidden="true">08</span>Волейбольный центр</a></li>
+        <li><a href="#walk-forest"><span aria-hidden="true">09</span>Парк Лазутиной</a></li>
+        <li><a href="#walk-mounds"><span aria-hidden="true">10</span>Курганы</a></li>
       </ol>
     </nav>
 
     <div class="walk-story">
-      <section class="walk-scene walk-scene--split" id="walk-church">
+      <section class="walk-scene walk-scene--station" id="walk-station" data-stop="station" aria-labelledby="title-station">
         <div class="walk-shell walk-frame">
           <div class="walk-caption">
-            <p class="walk-stop">Остановка 2</p>
-            <h2>Село у тракта</h2>
-            <p>У Можайского шоссе стоит Гребневская церковь. Каменный храм закончили в 1801 году, задолго до появления станции. В нём сохранился облик старого села.</p>
-            <a class="walk-details" href="index.html#grebnevo">Гребневская церковь</a>
+            <p class="walk-stop">Остановка 2 из 10</p>
+            <h2 id="title-station">Старый вокзал</h2>
+            <p class="walk-place">Вокзальная улица, станция Одинцово</p>
+            <p>В 1870 году на линии Москва — Смоленск открыли станцию Одинцово. Сохранившийся павильон появился на рубеже XIX–XX веков по проекту Льва Кекушева. Его башенка и резные детали напоминают подмосковную дачу.</p>
+            <p>Встаньте на привокзальной площади, откуда видны башенка и весь фасад. История дачных поездок продолжится в музее, где хранится сезонный билет 1911 года.</p>
+            <a class="walk-details" href="index.html#station" aria-label="В путеводителе — Старый вокзал">В путеводителе</a>
+            <a class="walk-next" href="#walk-museum"><span>Дальше — Дом Якунчикова</span><small>392 м · около 5 мин</small></a>
           </div>
           <figure class="walk-visual">
-            <img class="walk-visual-photo" src="assets/grebnevo.webp" alt="Гребневская церковь с колоннами и колокольней" width="1100" height="666" loading="lazy" decoding="async">
+            <img class="walk-visual-photo" src="assets/station.webp" alt="Старинный павильон станции Одинцово на привокзальной площади" width="1800" height="917" loading="lazy" decoding="async">
           </figure>
         </div>
       </section>
 
-      <section class="walk-scene walk-scene--museum" id="walk-museum">
+      <section class="walk-scene walk-scene--museum" id="walk-museum" data-stop="museum" aria-labelledby="title-museum">
         <div class="walk-shell walk-frame">
           <div class="walk-caption">
-            <p class="walk-stop">Остановка 3</p>
-            <h2>Из одинцовской глины</h2>
-            <p>Красное здание с белыми наличниками когда-то было конторой кирпичного завода. В музее можно увидеть кирпич Якунчикова. Такой кирпич использовали при строительстве московского ГУМа.</p>
-            <a class="walk-details" href="index.html#museum">Дом Якунчикова</a>
+            <p class="walk-stop">Остановка 3 из 10</p>
+            <h2 id="title-museum">Дом Якунчикова</h2>
+            <p class="walk-place">Коммунальный проезд, 1</p>
+            <p>Василий Якунчиков основал кирпичный завод возле станции в 1874 году. В бывшей заводской конторе теперь работает краеведческий музей. Одинцовский кирпич использовали при строительстве московского ГУМа.</p>
+            <p>С улицы видна кирпичная кладка самой конторы. Внутри ищите кирпич предприятия и экспозицию о том, чем жил город до появления многоэтажных кварталов.</p>
+            <a class="walk-details" href="index.html#museum" aria-label="В путеводителе — Дом Якунчикова">В путеводителе</a>
+            <a class="walk-next" href="#walk-cathedral"><span>Дальше — Георгиевский собор</span><small>606 м · около 8 мин</small></a>
           </div>
           <figure class="walk-visual">
-            <img class="walk-visual-photo" src="assets/museum.webp" alt="Дом Якунчикова из красного кирпича" width="1100" height="631" loading="lazy" decoding="async">
+            <img class="walk-visual-photo" src="assets/museum.webp" alt="Дом Якунчикова из красного кирпича с белыми наличниками" width="1100" height="631" loading="lazy" decoding="async">
           </figure>
         </div>
       </section>
 
-      <section class="walk-scene walk-scene--wide" id="walk-road">
+      <section class="walk-scene walk-scene--cathedral" id="walk-cathedral" data-stop="cathedral" aria-labelledby="title-cathedral">
         <div class="walk-shell walk-frame">
           <div class="walk-caption">
-            <p class="walk-stop">Остановки 4 и 5</p>
-            <h2>По старой дороге</h2>
-            <p>Арка напоминает о пути из Москвы на запад. За ней виден Георгиевский собор, открытый к 50-летию Одинцова. Оба ориентира можно увидеть с одной стороны шоссе.</p>
-            <a class="walk-details" href="index.html#arch">Арка и Георгиевский собор</a>
+            <p class="walk-stop">Остановка 4 из 10</p>
+            <h2 id="title-cathedral">Георгиевский собор</h2>
+            <p class="walk-place">Можайское шоссе, 57</p>
+            <p>Собор освятили 9 сентября 2007 года, в день празднования 50-летия города. Между ним и Гребневской церковью, с которой началась прогулка, прошло больше двух веков.</p>
+            <p>Оглянитесь на купола и сравните высокий трёхэтажный собор с небольшим храмом в начале маршрута. Отсюда уже видна следующая остановка у старого тракта.</p>
+            <a class="walk-details" href="index.html#cathedral" aria-label="В путеводителе — Георгиевский собор">В путеводителе</a>
+            <a class="walk-next" href="#walk-arch"><span>Дальше — Смоленская арка</span><small>186 м · около 2 мин</small></a>
           </div>
           <figure class="walk-visual">
-            <img class="walk-visual-photo" src="assets/cathedral.webp" alt="Георгиевский собор за аркой Старой Смоленской дороги" width="1100" height="681" loading="lazy" decoding="async">
-          </figure>
-          <figure class="walk-inset">
-            <img src="assets/arch.webp" alt="Арка на Можайском шоссе" width="1100" height="591" loading="lazy" decoding="async">
+            <img class="walk-visual-photo" src="assets/cathedral.webp" alt="Георгиевский собор за аркой на Можайском шоссе" width="1100" height="681" loading="lazy" decoding="async">
           </figure>
         </div>
       </section>
 
-      <section class="walk-scene walk-scene--center" id="walk-center">
+      <section class="walk-scene walk-scene--arch" id="walk-arch" data-stop="arch" aria-labelledby="title-arch">
+        <span class="walk-anchor" id="walk-road" aria-hidden="true"></span>
         <div class="walk-shell walk-frame">
           <div class="walk-caption">
-            <p class="walk-stop">Остановки 6–8</p>
-            <h2>В центре города</h2>
-            <p>От площади дорожка ведёт к круглому пруду «Баранка». На островке стоят олени, такие же, как на гербе города. Чуть дальше за парком находится волейбольный центр.</p>
-            <a class="walk-details" href="index.html#city-hall">Центральная площадь и парк</a>
+            <p class="walk-stop">Остановка 5 из 10</p>
+            <h2 id="title-arch">Старая Смоленская дорога</h2>
+            <p class="walk-place">Можайское шоссе у улицы Маршала Неделина</p>
+            <p>Арка появилась в 2002 году в память о дороге между Москвой и Смоленском. Старый тракт проходил через Одинцово задолго до железной дороги.</p>
+            <p>Прочитайте надпись с тротуара и найдите в просвете арки собор. От шоссе маршрут уходит по Молодёжной улице к городскому парку.</p>
+            <a class="walk-details" href="index.html#arch" aria-label="В путеводителе — Старая Смоленская дорога">В путеводителе</a>
+            <a class="walk-next" href="#walk-pond"><span>Дальше — Центральный парк</span><small>855 м · около 11 мин</small></a>
           </div>
           <figure class="walk-visual">
-            <img class="walk-visual-photo" src="assets/pond.webp" alt="Городской парк Одинцова с фигурками животных" width="1100" height="589" loading="lazy" decoding="async">
+            <img class="walk-visual-photo" src="assets/arch.webp" alt="Мемориальная арка «Старая Смоленская дорога»" width="1100" height="591" loading="lazy" decoding="async">
           </figure>
-          <div class="walk-inset walk-inset--pair">
-            <img src="assets/city-hall.webp" alt="Здание городской администрации зимой" width="1100" height="825" loading="lazy" decoding="async">
-            <img src="assets/arena.webp" alt="Волейбольный центр на улице Маршала Жукова" width="1100" height="825" loading="lazy" decoding="async">
-          </div>
         </div>
       </section>
 
-      <section class="walk-scene walk-scene--forest" id="walk-forest">
+      <section class="walk-scene walk-scene--pond" id="walk-pond" data-stop="pond" aria-labelledby="title-pond">
+        <span class="walk-anchor" id="walk-center" aria-hidden="true"></span>
         <div class="walk-shell walk-frame">
           <div class="walk-caption">
-            <p class="walk-stop">Остановки 9 и 10</p>
-            <h2>Лес хранит следы</h2>
-            <p>Трасса парка Лазутиной уходит в Подушкинский лес. Среди деревьев видны средневековые курганы. Здесь маршрут заканчивается у памятников, которые старше самого города.</p>
-            <a class="walk-details" href="index.html#mounds">Одинцовские курганы</a>
+            <p class="walk-stop">Остановка 6 из 10</p>
+            <h2 id="title-pond">Пруд «Баранка»</h2>
+            <p class="walk-place">Центральный парк, улица Маршала Жукова</p>
+            <p>Пруд в Центральном парке прозвали «Баранкой» за кольцевую форму. На островке стоят олени. Серебряный олень есть и на гербе Одинцова.</p>
+            <p>Подойдите к воде и посмотрите, как дорожка огибает островок. От пруда до здания администрации всего несколько минут.</p>
+            <a class="walk-details" href="index.html#pond" aria-label="В путеводителе — Пруд «Баранка»">В путеводителе</a>
+            <a class="walk-next" href="#walk-city-hall"><span>Дальше — Центральная площадь</span><small>269 м · около 4 мин</small></a>
           </div>
           <figure class="walk-visual">
-            <img class="walk-visual-photo" src="assets/forest.webp" alt="Дорожка, уходящая между деревьями Подушкинского леса" width="1100" height="825" loading="lazy" decoding="async">
+            <img class="walk-visual-photo" src="assets/pond.webp" alt="Цветники и скульптуры в Центральном парке Одинцова" width="1100" height="589" loading="lazy" decoding="async">
           </figure>
-          <figure class="walk-inset">
-            <img src="assets/mounds.webp" alt="Средневековый курган среди деревьев" width="1100" height="733" loading="lazy" decoding="async">
+        </div>
+      </section>
+
+      <section class="walk-scene walk-scene--square" id="walk-city-hall" data-stop="city-hall" aria-labelledby="title-city-hall">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановка 7 из 10</p>
+            <h2 id="title-city-hall">Центральная площадь</h2>
+            <p class="walk-place">Улица Маршала Жукова, 28</p>
+            <p>У здания администрации сходятся городские улицы. Парк с прудом, площадь и спортивный комплекс стоят рядом и образуют центр современного Одинцова.</p>
+            <p>Посмотрите с площади в сторону парка. Теперь хорошо видно, как пространство для прогулки переходит в открытое городское пространство. Дальше идём к волейбольному центру.</p>
+            <a class="walk-details" href="index.html#city-hall" aria-label="В путеводителе — Центральная площадь">В путеводителе</a>
+            <a class="walk-next" href="#walk-arena"><span>Дальше — Волейбольный центр</span><small>386 м · около 5 мин</small></a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/city-hall.webp" alt="Здание городской администрации на Центральной площади зимой" width="1100" height="825" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <section class="walk-scene walk-scene--arena" id="walk-arena" data-stop="arena" aria-labelledby="title-arena">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановка 8 из 10</p>
+            <h2 id="title-arena">Волейбольный центр</h2>
+            <p class="walk-place">Улица Маршала Жукова, 22</p>
+            <p>Спортивный комплекс у Центрального парка связан с волейбольной традицией Одинцова. На фасаде со стороны улицы Маршала Жукова видна надпись «Волейбольный центр».</p>
+            <p>Здесь заканчивается городская часть прогулки. Впереди самый длинный переход. Он ведёт в сторону Северной улицы и улицы Верхнее Отрадное, откуда маршрут входит в лес.</p>
+            <a class="walk-details" href="index.html#arena" aria-label="В путеводителе — Волейбольный центр">В путеводителе</a>
+            <a class="walk-next" href="#walk-forest"><span>Дальше — Парк Лазутиной</span><small>2,1 км · около 28 мин</small></a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/arena.webp" alt="Фасад Одинцовского волейбольного центра" width="1100" height="825" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <section class="walk-scene walk-scene--forest" id="walk-forest" data-stop="forest" aria-labelledby="title-forest">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановка 9 из 10</p>
+            <h2 id="title-forest">Парк Лазутиной</h2>
+            <p class="walk-place">Подушкинский лес, Красногорское шоссе, 3-й км</p>
+            <p>Парк носит имя Ларисы Лазутиной, лыжницы и почётной жительницы Одинцова. Трасса идёт по естественному рельефу. Зимой по ней ходят на лыжах, а в тёплое время здесь тренируются на лыжероллерах.</p>
+            <p>На лесных дорожках ориентируйтесь по карте и указателям парка. От этой точки до насыпей меньше километра.</p>
+            <a class="walk-details" href="index.html#forest" aria-label="В путеводителе — Парк Лазутиной">В путеводителе</a>
+            <a class="walk-next" href="#walk-mounds"><span>Дальше — Одинцовские курганы</span><small>984 м · около 13 мин</small></a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/forest.webp" alt="Трасса парка Лазутиной между деревьями Подушкинского леса" width="1100" height="825" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <section class="walk-scene walk-scene--mounds" id="walk-mounds" data-stop="mounds" aria-labelledby="title-mounds">
+        <div class="walk-shell walk-frame">
+          <div class="walk-caption">
+            <p class="walk-stop">Остановка 10 из 10</p>
+            <h2 id="title-mounds">Одинцовские курганы</h2>
+            <p class="walk-place">Лесные дорожки парка Лазутиной</p>
+            <p>В Подушкинском лесу сохранились средневековые погребальные насыпи. Комплекс в бассейне Самынки выявила экспедиция археолога Александра Векслера в 1958 году.</p>
+            <p>Осмотрите форму насыпей с дорожки. В краеведческом музее, который мы прошли в начале маршрута, можно увидеть височные кольца из славянских курганов округа.</p>
+            <a class="walk-details" href="index.html#mounds" aria-label="В путеводителе — Одинцовские курганы">В путеводителе</a>
+            <a class="walk-next" href="#walk-end"><span>Маршрут целиком</span><small>7,4 км · 10 остановок</small></a>
+          </div>
+          <figure class="walk-visual">
+            <img class="walk-visual-photo" src="assets/mounds.webp" alt="Средневековый курган среди деревьев Подушкинского леса" width="1100" height="733" loading="lazy" decoding="async">
           </figure>
         </div>
       </section>
     </div>
 
-    <section class="walk-end">
+    <section class="walk-end" id="walk-end">
       <div class="walk-shell walk-end-inner">
         <div class="walk-end-copy">
           <h2>Маршрут на карте</h2>
-          <p>Десять остановок и около двух часов пешком. На карте можно посмотреть каждый переход отдельно.</p>
+          <p>Десять остановок, 7,4 км и около 1 ч 40 мин без остановок. На интерактивной карте можно посмотреть каждый переход отдельно.</p>
           <a class="walk-button" href="index.html#route">Открыть маршрут</a>
         </div>
         <figure class="walk-route" id="walk-route" hidden>
-          <canvas width="720" height="555" role="img" aria-label="Схема маршрута от старого вокзала до Одинцовских курганов"></canvas>
-          <figcaption class="figure-caption"><span>9,1 км от вокзала до курганов</span><a href="index.html#sources">Данные карты</a></figcaption>
+          <canvas width="720" height="555" role="img" aria-label="Схема маршрута от Гребневской церкви до Одинцовских курганов"></canvas>
+          <figcaption class="figure-caption"><span>7,4 км от церкви до курганов</span><a href="https://routing.openstreetmap.de/about.html">Данные карты</a></figcaption>
         </figure>
       </div>
     </section>

@@ -73,10 +73,10 @@ if (leaflet) {
   const overviewOffsets = {
     station: [16, 3],
     museum: [0, 13],
-    arch: [-15, 2],
+    arch: [-17, 3],
     cathedral: [-2, -14],
     'city-hall': [3, -14],
-    pond: [15, 8],
+    pond: [12, 4],
     arena: [-13, 7],
   };
   let selectedStop = null;
