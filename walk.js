@@ -24,6 +24,12 @@ if (routeFigure && routeLegs.length) {
 
 function drawWalkingRoute(canvas, context, legs, figure) {
   const { width, height } = canvas;
+  const theme = getComputedStyle(canvas);
+  const routeColor = theme.getPropertyValue('--route-color').trim();
+  const activeColor = theme.getPropertyValue('--route-active').trim();
+  const paperColor = theme.getPropertyValue('--paper').trim();
+  const outlineColor = theme.getPropertyValue('--control-border').trim();
+  const textColor = theme.getPropertyValue('--ink').trim();
   const latitudeScale = Math.cos(legs[0].points[0][0] * Math.PI / 180);
   const projected = legs.map(leg => leg.points.map(([lat, lon]) => [lon * latitudeScale, -lat]));
   const allPoints = projected.flat();
@@ -71,7 +77,7 @@ function drawWalkingRoute(canvas, context, legs, figure) {
     context.beginPath();
     context.moveTo(start.x, start.y);
     for (const point of points) context.lineTo(point.x, point.y);
-    context.strokeStyle = '#9fb6a6';
+    context.strokeStyle = outlineColor;
     context.lineWidth = 3;
     context.setLineDash([4, 8]);
     context.stroke();
@@ -90,17 +96,17 @@ function drawWalkingRoute(canvas, context, legs, figure) {
       tip = point;
       context.lineTo(point.x, point.y);
     }
-    context.strokeStyle = '#285a49';
+    context.strokeStyle = routeColor;
     context.lineWidth = 6;
     context.stroke();
 
     for (const stop of stops) {
       const reached = stop.distance <= travelled;
-      mark(stop, stop === start || stop === finish ? 9 : 6, reached ? '#285a49' : '#f0f3e7', reached ? '#f0f3e7' : '#688675');
+      mark(stop, stop === start || stop === finish ? 9 : 6, reached ? routeColor : paperColor, reached ? paperColor : outlineColor);
     }
-    if (progress > 0 && progress < 1) mark(tip, 8, '#b67840', '#f0f3e7');
+    if (progress > 0 && progress < 1) mark(tip, 8, activeColor, paperColor);
 
-    context.fillStyle = '#23433a';
+    context.fillStyle = textColor;
     context.font = '700 24px Manrope, sans-serif';
     context.textBaseline = 'middle';
     context.textAlign = 'right';

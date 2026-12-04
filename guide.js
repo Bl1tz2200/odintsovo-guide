@@ -56,11 +56,11 @@ if (leaflet) {
     map.setMinZoom(Math.max(12, Math.ceil(zoom / zoomStep) * zoomStep));
   }
 
-  const routeStyle = { color: '#14624e', weight: 4, opacity: 0.88, interactive: false };
+  const routeStyle = { color: 'var(--route-color)', weight: 4, opacity: 1, interactive: false };
   const bounds = leaflet.latLngBounds(stops.map(({ position }) => position));
   const legsByStop = new Map();
   for (const leg of walkingLegs) {
-    leaflet.polyline(leg.points, { color: '#fffef5', weight: 8, interactive: false }).addTo(map);
+    leaflet.polyline(leg.points, { color: 'var(--paper)', weight: 8, interactive: false }).addTo(map);
     const line = leaflet.polyline(leg.points, routeStyle).addTo(map);
     legsByStop.set(leg.from, { ...leg, line });
     bounds.extend(line.getBounds());
@@ -112,7 +112,7 @@ if (leaflet) {
     if (stop) {
       buttons.get(stop.id).setAttribute('aria-current', 'location');
       markers.get(stop.id).getElement()?.classList.add('active');
-      legsByStop.get(stop.id)?.line.setStyle({ color: '#80551c', weight: 6, opacity: 1 }).bringToFront();
+      legsByStop.get(stop.id)?.line.setStyle({ color: 'var(--route-active)', weight: 6 }).bringToFront();
       status.textContent = `Остановка ${stop.number}. ${stop.name}`;
     } else {
       status.textContent = 'На карте показаны все остановки.';
@@ -184,7 +184,7 @@ if (leaflet) {
     }).addTo(map).bindPopup(popup);
     markers.set(stop.id, marker);
     if (overviewOffsets[stop.id]) {
-      const leader = leaflet.polyline([], { color: '#315345', weight: 1.5, interactive: false }).addTo(map);
+      const leader = leaflet.polyline([], { color: 'var(--route-color)', weight: 1.5, interactive: false }).addTo(map);
       markerLeaders.set(stop.id, leader);
     }
     marker.getElement().setAttribute('aria-label', `${stop.number}. ${stop.name}`);
