@@ -22,6 +22,7 @@
 .walk-first-stop { grid-row: 3; padding-block: 1.1rem .7rem; }
 .walk-stop { color: var(--accent); font-size: .82rem; line-height: 1.42; font-weight: 760; }
 .walk-opening h1 { margin-block: .55rem .1rem; font-size: clamp(3.35rem, 1.9rem + 7.3vw, 8rem); line-height: .9; letter-spacing: -.055em; }
+.walk-opening h1 span { display: block; }
 .walk-first-stop h2 { font: 600 clamp(2.35rem, 1.65rem + 3vw, 3.75rem)/.97 var(--serif); letter-spacing: -.035em; }
 .walk-opening-image { overflow: clip; background: #dbe5d9; }
 .walk-opening-photo { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 51%; }
@@ -59,6 +60,7 @@
 .walk-place { color: var(--ink); font-size: .82rem; font-weight: 720; }
 .walk-details { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--pine); font-size: .85rem; font-weight: 760; }
 .walk-next {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -73,11 +75,12 @@
   text-decoration: none;
 }
 .walk-next small { color: var(--muted); font-size: .77rem; font-weight: 680; }
-.walk-next::after { content: '↓'; grid-area: 1 / 2 / span 2; padding-inline: .35rem; font-size: 1.2rem; }
+.walk-next::after { content: '↓' / ''; grid-area: 1 / 2 / span 2; padding-inline: .35rem; font-size: 1.2rem; }
 .walk-next:hover span { text-decoration: underline; text-underline-offset: .15em; }
 
 .walk-visual { position: relative; order: -1; aspect-ratio: var(--photo-ratio, 4 / 3); overflow: clip; background: #d6e1d7; }
 .walk-visual-photo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--photo-position, center); }
+.walk-arch-overlap { display: none; }
 .walk-scene--station { --photo-position: 45% center; --photo-ratio: 3 / 2; background: #e8ede5; }
 .walk-scene--museum { --photo-position: 58% center; }
 .walk-scene--cathedral { --photo-position: 58% 38%; }
@@ -119,6 +122,10 @@
   from { opacity: .7; clip-path: inset(0 26% 0 26%); }
   to { opacity: 1; clip-path: inset(0); }
 }
+@keyframes walk-title-open {
+  from { opacity: .48; transform: translateY(.32em); clip-path: inset(74% -.04em -.25em); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(-.13em -.04em -.25em); }
+}
 @keyframes walk-cover-drift { to { transform: translate3d(0, 4%, 0) scale(1.11); } }
 @keyframes walk-photo-enter {
   from { opacity: .63; clip-path: inset(6% 4%); }
@@ -127,6 +134,10 @@
 @keyframes walk-station-track {
   from { transform: translate3d(-9%, -2%, 0) scale(1.24); }
   to { transform: translate3d(4%, 0, 0) scale(1.11); }
+}
+@keyframes walk-station-panorama {
+  from { opacity: .72; clip-path: inset(25% 7% 25% 7%); }
+  to { opacity: 1; clip-path: inset(0); }
 }
 @keyframes walk-brick-pan {
   from { transform: translate3d(10%, 0, 0) scale(1.25); }
@@ -137,23 +148,43 @@
   to { transform: translate3d(0, 3%, 0) scale(1.08); }
 }
 @keyframes walk-arch-pass {
-  from { opacity: .62; transform: translate3d(-8%, 12%, 0) rotate(-5deg) scale(.93); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+  from { transform: translateY(6%) scale(.97); }
+  to { transform: translateY(0) scale(1); }
+}
+@keyframes walk-arch-cut {
+  from { clip-path: polygon(0 0, 118% 0, 105% 100%, 0 100%); transform: scale(1.09); }
+  to { clip-path: polygon(0 0, 0 0, -13% 100%, 0 100%); transform: scale(1); }
 }
 @keyframes walk-pond-circle {
   from { opacity: .72; clip-path: ellipse(19% 23% at 63% 55%); }
   to { opacity: 1; clip-path: ellipse(88% 85% at 54% 51%); }
+}
+@keyframes walk-pond-ripple {
+  0% { opacity: 0; transform: scale(.7); }
+  22% { opacity: .74; }
+  100% { opacity: 0; transform: scale(2.1); }
 }
 @keyframes walk-square-slide {
   from { clip-path: inset(0 0 0 47%); }
   to { clip-path: inset(0); }
 }
 @keyframes walk-arena-shutter {
-  from { opacity: .7; clip-path: inset(36% 0 36% 0); }
-  to { opacity: 1; clip-path: inset(0); }
+  from {
+    clip-path: polygon(0 0, 16% 0, 16% 33%, 3% 33%, 3% 67%, 26% 67%, 26% 100%, 0 100%);
+  }
+  45% {
+    clip-path: polygon(0 0, 43% 0, 43% 33%, 65% 33%, 65% 67%, 51% 67%, 51% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 33%, 100% 33%, 100% 67%, 100% 67%, 100% 100%, 0 100%);
+  }
+}
+@keyframes walk-arena-slide {
+  from { transform: translate3d(8%, 0, 0) scale(1.22); }
+  to { transform: translate3d(0, 0, 0) scale(1.05); }
 }
 @keyframes walk-forest-window {
-  from { opacity: .7; clip-path: inset(17% 12% round 28% 28% 0 0); }
+  from { opacity: .7; clip-path: inset(10% 27% 13% 22% round 38% 38% 0 0); }
   to { opacity: 1; clip-path: inset(0 round 0); }
 }
 @keyframes walk-forest-approach {
@@ -165,6 +196,7 @@
   to { opacity: 1; clip-path: inset(0); }
 }
 @keyframes walk-progress-fill { to { transform: scaleX(1); } }
+@keyframes walk-link-trace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media (min-width: 38rem) {
   .walk-shell { inline-size: min(81rem, calc(100% - 3rem)); }
@@ -202,6 +234,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .walk-opening h1 span { animation: walk-title-open .72s cubic-bezier(.2, .65, .25, 1) backwards; }
+  .walk-opening h1 span:last-child { animation-delay: .11s; }
   .walk-opening-image { animation: walk-cover-open .9s cubic-bezier(.2, .65, .25, 1) both; }
   .walk-next::after { transition: transform .24s ease; }
   .walk-next:hover::after { transform: translateY(.18em); }
@@ -213,18 +247,52 @@
     .walk-scene { view-timeline: --walk-scene block; }
     .walk-visual { animation: var(--photo-reveal, walk-photo-enter) auto linear both; animation-timeline: --walk-scene; animation-range: entry 4% entry 78%; }
     .walk-visual-photo { animation: var(--photo-drift, none) auto linear both; animation-timeline: --walk-scene; animation-range: entry 12% exit 75%; }
-    .walk-scene--station { --photo-drift: walk-station-track; }
+    .walk-next { view-timeline: --walk-link block; }
+    .walk-next::before {
+      content: '';
+      position: absolute;
+      inset: -1px 0 auto;
+      block-size: 1px;
+      background: currentColor;
+      transform-origin: left center;
+      animation: walk-link-trace auto linear both;
+      animation-timeline: --walk-link;
+      animation-range: cover 4% cover 25%;
+    }
+    .walk-scene--station { --photo-reveal: walk-station-panorama; --photo-drift: walk-station-track; }
     .walk-scene--museum { --photo-drift: walk-brick-pan; }
     .walk-scene--cathedral { --photo-drift: walk-cathedral-rise; }
     .walk-scene--arch { --photo-reveal: walk-arch-pass; }
+    .walk-arch-overlap {
+      display: block;
+      object-position: 58% 38%;
+      pointer-events: none;
+      animation: walk-arch-cut auto linear both;
+      animation-timeline: --walk-scene;
+      animation-range: entry 24% entry 90%;
+    }
     .walk-scene--pond { --photo-reveal: walk-pond-circle; }
+    .walk-scene--pond .walk-visual::after {
+      content: '';
+      position: absolute;
+      inset: 35% 20% 28% 34%;
+      border: 1px solid #eff2ec;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 5px #eff2ec40;
+      pointer-events: none;
+      animation: walk-pond-ripple auto ease-out both;
+      animation-timeline: --walk-scene;
+      animation-range: entry 30% cover 49%;
+    }
     .walk-scene--square { --photo-reveal: walk-square-slide; }
-    .walk-scene--arena { --photo-reveal: walk-arena-shutter; }
+    .walk-scene--arena { --photo-reveal: walk-arena-shutter; --photo-drift: walk-arena-slide; }
     .walk-scene--forest { --photo-reveal: walk-forest-window; --photo-drift: walk-forest-approach; }
+    .walk-scene--forest .walk-visual { animation-range: entry 4% cover 49%; }
     .walk-scene--mounds { --photo-reveal: walk-mounds-uncover; }
     @media (min-width: 59rem) and (min-height: 48rem) {
       .walk-scene { min-block-size: 112svh; padding-block: 1.2rem 1.8rem; }
       .walk-frame { position: sticky; inset-block-start: 5.1rem; min-block-size: min(76svh, 48rem); }
+      .walk-arch-overlap { animation-range: entry 34% cover 58%; }
     }
   }
   .walk-fallback .walk-visual { transition: opacity .55s ease, transform .65s ease; }
