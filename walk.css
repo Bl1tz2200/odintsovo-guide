@@ -45,7 +45,7 @@
 .walk-index-list span { color: var(--accent); font-size: .73rem; font-weight: 760; font-variant-numeric: tabular-nums; }
 .walk-index-list a:hover { text-decoration: underline; border-block-start-color: var(--accent); }
 
-.walk-story { padding-block: 1rem .2rem; }
+.walk-story { padding-block: 1rem .2rem; overflow-x: clip; }
 .walk-scene { padding-block: 1.4rem; border-block-start: 1px solid var(--line); }
 .walk-frame { position: relative; isolation: isolate; display: flex; flex-direction: column; min-inline-size: 0; }
 .walk-caption { order: 2; display: grid; justify-items: start; align-content: center; gap: .55rem; padding-block-start: .83rem; }
@@ -65,9 +65,20 @@
 .walk-inset--pair img { aspect-ratio: 1.42; }
 
 .walk-end { background: var(--walk-stone); border-block: 1px solid var(--line); }
-.walk-end-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-block: 2.35rem; }
+.walk-end-inner { display: grid; align-items: center; gap: 1.15rem 2rem; padding-block: 2.35rem; }
 .walk-end h2 { margin-block-end: .5rem; }
 .walk-end p { max-inline-size: 34rem; color: var(--muted); }
+.walk-end-copy .walk-button { margin-block-start: 1rem; }
+.walk-route { min-inline-size: 0; }
+.walk-route canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid #c1cdbd;
+  background-color: #edf2e8;
+  background-image: linear-gradient(#dbe4d7 1px, transparent 1px), linear-gradient(90deg, #dbe4d7 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+}
 .walk-footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1.1rem; padding-block: .5rem; font-size: .88rem; }
 .walk-footer a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--pine); font-weight: 690; }
 
@@ -86,6 +97,30 @@
 @keyframes walk-inset-drift {
   from { opacity: .28; transform: translate3d(0, 23%, 0) scale(.94); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes walk-church-open {
+  from { opacity: .65; clip-path: inset(0 41% 0 41%); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes walk-brick-pan {
+  from { transform: translate3d(10%, 0, 0) scale(1.25); }
+  to { transform: translate3d(-9%, 0, 0) scale(1.2); }
+}
+@keyframes walk-arch-pass {
+  from { opacity: .18; transform: translate3d(-28%, 42%, 0) rotate(-8deg) scale(.9); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+}
+@keyframes walk-center-photos {
+  from { opacity: .42; transform: translate3d(var(--photo-shift), 14%, 0) scale(.82); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes walk-forest-window {
+  from { opacity: .58; clip-path: inset(23% 16% 17% 16% round 28% 28% 0 0); }
+  to { opacity: 1; clip-path: inset(0 round 0); }
+}
+@keyframes walk-forest-approach {
+  from { transform: translate3d(0, 4%, 0) scale(1.21); }
+  to { transform: translate3d(0, -4%, 0) scale(1.12); }
 }
 @keyframes walk-progress-fill { to { transform: scaleX(1); } }
 
@@ -128,7 +163,7 @@
   .walk-scene--wide .walk-caption :focus-visible { outline-color: #e7dcb6; }
   .walk-inset { grid-area: 1 / 2; align-self: end; justify-self: end; inline-size: min(47%, 19rem); margin: 0 1.1rem 1.1rem 0; }
   .walk-inset--pair { inline-size: min(74%, 31rem); }
-  .walk-end-inner { padding-block: 3.1rem; }
+  .walk-end-inner { grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr); padding-block: 3.1rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -140,6 +175,19 @@
     .walk-visual { animation: walk-photograph-in auto linear both; animation-timeline: --walk-scene; animation-range: entry 4% entry 72%; }
     .walk-visual-photo { animation: walk-image-drift auto linear both; animation-timeline: --walk-scene; animation-range: entry 7% exit 90%; }
     .walk-inset { animation: walk-inset-drift auto ease-out both; animation-timeline: --walk-scene; animation-range: entry 50% contain 59%; }
+    .walk-scene--split .walk-visual { animation-name: walk-church-open; animation-range: entry 8% entry 79%; }
+    .walk-scene--museum .walk-visual-photo { animation-name: walk-brick-pan; animation-range: entry 12% exit 75%; }
+    .walk-scene--wide .walk-inset { animation-name: walk-arch-pass; animation-range: entry 42% contain 60%; }
+    .walk-inset--pair { overflow: clip; }
+    .walk-inset--pair img {
+      animation: walk-center-photos auto ease-out both;
+      animation-timeline: --walk-scene;
+      animation-range: entry 48% contain 20%;
+    }
+    .walk-inset--pair img:first-child { --photo-shift: 29%; }
+    .walk-inset--pair img:last-child { --photo-shift: -29%; animation-range: entry 66% contain 65%; }
+    .walk-scene--forest .walk-visual { animation-name: walk-forest-window; animation-range: entry 4% entry 83%; }
+    .walk-scene--forest .walk-visual-photo { animation-name: walk-forest-approach; }
     @media (min-width: 59rem) and (min-height: 42rem) {
       .walk-scene { min-block-size: 133svh; padding-block: 1.2rem 1.8rem; }
       .walk-frame { position: sticky; inset-block-start: 5.1rem; min-block-size: min(73svh, 46rem); }

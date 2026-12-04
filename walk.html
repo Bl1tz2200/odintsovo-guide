@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="type.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="walk.css">
+  <script defer src="route-data.js"></script>
   <script defer src="walk.js"></script>
 </head>
 <body class="walk-page" id="walk-top">
@@ -135,8 +136,15 @@
 
     <section class="walk-end">
       <div class="walk-shell walk-end-inner">
-        <div><h2>Маршрут на карте</h2><p>Десять остановок и около двух часов пешком. На карте можно посмотреть каждый переход отдельно.</p></div>
-        <a class="walk-button walk-button--dark" href="index.html#route">Открыть маршрут</a>
+        <div class="walk-end-copy">
+          <h2>Маршрут на карте</h2>
+          <p>Десять остановок и около двух часов пешком. На карте можно посмотреть каждый переход отдельно.</p>
+          <a class="walk-button" href="index.html#route">Открыть маршрут</a>
+        </div>
+        <figure class="walk-route" id="walk-route" hidden>
+          <canvas width="720" height="555" role="img" aria-label="Схема маршрута от старого вокзала до Одинцовских курганов"></canvas>
+          <figcaption class="figure-caption"><span>9,1 км от вокзала до курганов</span><a href="index.html#sources">Данные карты</a></figcaption>
+        </figure>
       </div>
     </section>
   </main>
